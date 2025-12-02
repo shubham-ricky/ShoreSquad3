@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShoreSquad - Rally your crew, track weather, and hit the next beach cleanup with our dope map app!">
+    <meta name="theme-color" content="#00A6B8">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="ShoreSquad - Beach Cleanup Community">
+    <meta property="og:description" content="Rally your crew, track weather, and hit the next beach cleanup!">
+    <meta property="og:type" content="website">
+    
+    <title>ShoreSquad - Beach Cleanup Community</title>
+    
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://unpkg.com">
+    
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="anonymous">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container" role="navigation" aria-label="Main navigation">
+            <div class="logo">
+                <span class="logo-icon" aria-hidden="true">🌊</span>
+                <span class="logo-text">ShoreSquad</span>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#map" class="nav-link">Map</a></li>
+                <li><a href="#crew" class="nav-link">My Crew</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <h1 id="hero-title" class="hero-title">Rally Your Crew, Clean Our Shores</h1>
+                <p class="hero-subtitle">Track weather, find events, and make eco-action fun with your squad</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="findEventsBtn">
+                        <span>Find Cleanup Events</span>
+                        <span aria-hidden="true">🏖️</span>
+                    </button>
+                    <button class="btn btn-secondary" id="createEventBtn">
+                        <span>Create Event</span>
+                        <span aria-hidden="true">➕</span>
+                    </button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-number" data-count="1247">0</span>
+                    <span class="stat-label">Beaches Cleaned</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-count="8934">0</span>
+                    <span class="stat-label">Squad Members</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" data-count="52">0</span>
+                    <span class="stat-label">Tons Collected</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather Widget -->
+        <section class="weather-section" aria-labelledby="weather-title">
+            <h2 id="weather-title" class="section-title">Beach Weather Check</h2>
+            <div class="weather-widget" id="weatherWidget">
+                <button class="btn btn-outline" id="getLocationBtn">
+                    <span>Get My Location Weather</span>
+                    <span aria-hidden="true">📍</span>
+                </button>
+                <div class="weather-info" id="weatherInfo" role="status" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section" id="map" aria-labelledby="map-title">
+            <h2 id="map-title" class="section-title">Find Cleanup Events Near You</h2>
+            <div class="map-container">
+                <div id="beachMap" class="beach-map" role="application" aria-label="Interactive map showing beach cleanup events"></div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events -->
+        <section class="events-section" id="events" aria-labelledby="events-title">
+            <h2 id="events-title" class="section-title">Upcoming Cleanups</h2>
+            <div class="events-grid" id="eventsGrid">
+                <!-- Events will be dynamically loaded -->
+                <div class="loading" role="status" aria-live="polite">
+                    <span>Loading events...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crew/Social Section -->
+        <section class="crew-section" id="crew" aria-labelledby="crew-title">
+            <h2 id="crew-title" class="section-title">Your Squad</h2>
+            <div class="crew-container">
+                <p class="crew-message">Connect with friends and build your cleanup crew!</p>
+                <button class="btn btn-primary" id="inviteCrewBtn">
+                    <span>Invite Friends</span>
+                    <span aria-hidden="true">👥</span>
+                </button>
+                <div class="crew-list" id="crewList"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about" aria-labelledby="about-title">
+            <h2 id="about-title" class="section-title">Why It Matters</h2>
+            <div class="about-content">
+                <p>ShoreSquad mobilizes young people to clean beaches, using weather and maps for easy planning and social features to make eco-action fun and connected.</p>
+                <div class="impact-cards">
+                    <div class="impact-card">
+                        <span class="impact-icon" aria-hidden="true">🌊</span>
+                        <h3>Protect Marine Life</h3>
+                        <p>Every piece of trash removed saves ocean ecosystems</p>
+                    </div>
+                    <div class="impact-card">
+                        <span class="impact-icon" aria-hidden="true">🌍</span>
+                        <h3>Fight Climate Change</h3>
+                        <p>Beach cleanups reduce carbon footprint and plastic pollution</p>
+                    </div>
+                    <div class="impact-card">
+                        <span class="impact-icon" aria-hidden="true">🤝</span>
+                        <h3>Build Community</h3>
+                        <p>Connect with like-minded eco-warriors in your area</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon" aria-hidden="true">🌊</span>
+                <span class="logo-text">ShoreSquad</span>
+            </div>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="#privacy">Privacy</a>
+                <a href="#terms">Terms</a>
+                <a href="#contact">Contact</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <p class="footer-copyright">&copy; 2025 ShoreSquad. Making waves for a cleaner future.</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS for Maps -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin="anonymous"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
